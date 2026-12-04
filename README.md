@@ -12,7 +12,7 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Joseph_Akram-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/josephakram)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
-[Overview](#-overview) · [Key Features](#-key-features) · [System Architecture](#-system-architecture) · [Feature Engineering](#-feature-engineering-55-features) · [How to Run](#-how-to-run) · [LinkedIn](https://www.linkedin.com/in/josephakram) · [Author](#-author)
+[Overview](#-overview) · [Key Features](#-key-features) · [System Architecture](#-system-architecture) · [Feature Engineering](#-feature-engineering-55-features) · [Performance & Impact](#-performance-and-business-impact) · [How to Run](#-how-to-run) · [Project Structure](#-project-structure) · [LinkedIn](https://www.linkedin.com/in/josephakram) · [Author](#-author)
 
 </div>
 
@@ -61,3 +61,105 @@ It is built to serve three core use cases:
 │  Portfolio Margin    │ ◀── │  Profit Optimal Threshold │ ◀── ┌─────────────────────────────┐
 │  Protection Decision │     │  Tuning (Cost Matrix)     │     │  Calibrated Default Probs   │
 └──────────────────────┘     └───────────────────────────┘     └─────────────────────────────┘
+```
+
+---
+
+## 🧪 Feature Engineering (55 Features)
+
+The pipeline transforms raw merchant activity logs into **55 predictive risk signals** grouped across five analytical pillars:
+
+| # | Feature Category | Signals and Risk Indicators Captured |
+| :- | :--- | :--- |
+| **1** | **Transaction Velocity and Volume** | Rolling transaction counts, gross merchandise value (GMV) trends, and sudden drop offs in processing volume. |
+| **2** | **Cash Flow Volatility** | Standard deviation of daily or weekly settlements, payout frequency shifts, and revenue concentration ratios. |
+| **3** | **Dispute and Chargeback Stress** | Refund to sales ratios, chargeback acceleration, and customer dispute spikes preceding insolvency. |
+| **4** | **Credit Utilization and Exposure** | Outstanding advance to revenue ratios, repayment velocity, and liquidity buffer indicators. |
+| **5** | **Merchant Tenure and Stability** | Account age, seasonality adjusted growth rates, and categorical risk encoding. |
+
+---
+
+## 📊 Performance and Business Impact
+
+* **Primary Discrimination Metric:** **`0.7159 ROC AUC`** out of fold validation performance on 80,000+ merchant profiles.
+* **Margin Optimization:** Replacing static probability cutoffs with a **profit optimal decision threshold** aligns model predictions directly with portfolio unit economics, filtering out high exposure defaults while preserving profitable merchant volume.
+* **Zero Data Leakage:** Verified end to end isolation of validation folds ensures production ready generalization.
+
+---
+
+## 🚀 How to Run
+
+### Prerequisites
+* Python `3.9+`
+* `pip` package manager
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/joseph-akram/merchant-credit-risk-protection.git
+cd merchant-credit-risk-protection
+```
+
+### 2. Create a Virtual Environment and Install Dependencies
+```bash
+python -m venv venv
+source venv/bin/activate        # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+### 3. Execute the Credit Protection Pipeline
+```bash
+python credit-protection-pipeline.py
+```
+
+---
+
+## 📂 Project Structure
+
+```text
+merchant-credit-risk-protection/
+├── credit-protection-pipeline.py   # Main ML pipeline: preprocessing, 55 features, HGB model & threshold tuning
+├── requirements.txt                # Pinned Python dependencies
+├── LICENSE                         # MIT License
+└── README.md                       # Project documentation
+```
+
+---
+
+## 🛠️ Built With
+
+* **[Python 3](https://www.python.org/)** — Core programming language.
+* **[Scikit Learn](https://scikit-learn.org/)** — `HistGradientBoostingClassifier`, leak free `Pipeline`, `ColumnTransformer`, and evaluation metrics.
+* **[NumPy](https://numpy.org/) and [Pandas](https://pandas.pydata.org/)** — High performance vectorized feature engineering across 80K+ rows.
+
+---
+
+## ⚠️ Disclaimer
+
+This repository demonstrates an analytical credit risk modeling and threshold optimization pipeline for research, portfolio, and educational purposes. Production deployment in regulated financial environments requires institution specific calibration, fair lending compliance auditing, and ongoing drift monitoring.
+
+---
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome.
+1. Fork the repository.
+2. Create your feature branch (`git checkout -b feature/threshold-visualization`).
+3. Commit your changes (`git commit -m 'Add profit curve visualization'`).
+4. Push to the branch (`git push origin feature/threshold-visualization`).
+5. Open a Pull Request.
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
+
+---
+
+## 👤 Author
+
+**Joseph Akram**
+* **GitHub:** [@joseph-akram](https://github.com/joseph-akram)
+* **LinkedIn:** [linkedin.com/in/josephakram](https://www.linkedin.com/in/josephakram)
+
+If this project sparked an idea, helped your workflow, or caught your eye, drop a ⭐ on the repo and hit **Follow** for more builds in machine learning and risk analytics.
