@@ -60,3 +60,14 @@ It is built to serve three core use cases:
 │  Portfolio Margin    │ ◀── │  Profit-Optimal Threshold │ ◀── ┌─────────────────────────────┐
 │  Protection Decision │     │  Tuning (Cost Matrix)     │     │  Calibrated Default Probs   │
 └──────────────────────┘     └───────────────────────────┘     └─────────────────────────────┘
+
+
+
+---
+
+## 👤 Author
+
+**Joseph Akram**
+* **GitHub:** [@joseph-akram](https://github.com/joseph-akram)
+
+If this project sparked an idea, helped your workflow, or caught your eye, drop a ⭐ on the repo and hit **Follow** for more builds in machine learning and risk analytics.
